@@ -8,9 +8,17 @@
  * Generate recovery ID
  */
 function generateRecoveryId() {
-  const year = new Date().getFullYear();
-  const number = String(Math.floor(Math.random() * 1000)).padStart(3, '0');
-  return `OHR-${year}-${number}`;
+  const now = new Date();
+  const yy = String(now.getFullYear()).slice(-2); // Last 2 digits of year
+  const mm = String(now.getMonth() + 1).padStart(2, '0'); // Month with leading zero
+  
+  // Get or initialize recovery counter for this month
+  const monthKey = `recovery-count-${yy}${mm}`;
+  let recoveryNumber = parseInt(localStorage.getItem(monthKey) || '0') + 1;
+  localStorage.setItem(monthKey, recoveryNumber);
+  
+  const number = String(recoveryNumber).padStart(3, '0');
+  return `OHR-${yy}${mm}${number}`;
 }
 
 /**

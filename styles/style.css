@@ -126,21 +126,6 @@ nav {
   gap: 0.5rem;
 }
 
-.logo::before {
-  content: '';
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  background-color: var(--color-accent);
-  border-radius: 50%;
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
-}
-
 nav ul {
   display: flex;
   list-style: none;
